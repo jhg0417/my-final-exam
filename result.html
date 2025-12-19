@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>매칭 결과 - RoomMate Fit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles copied from index.html */
+        :root {
+            --primary-color: #860038;
+            --secondary-color: #333333;
+            --text-light: #ffffff;
+            --text-dark: #000000;
+            --background-light: #f4f4f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--background-light);
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #6d002c;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        /* Result page styles copied from index.html */
+        #loading-view, #result-view {
+            width: 100%;
+        }
+        #result-view {
+            display: none; /* Initially hidden */
+        }
+        #loading-view p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background-color: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            width: 0;
+            height: 100%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            transition: width 3s ease-out;
+        }
+        #result-view h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+        .profile-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+        .profile-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        .profile-card p {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        .matching-points {
+            list-style: none;
+            text-align: left;
+        }
+        .matching-points li {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: #0056b3;
+            border-left: 5px solid #007bff;
+        }
+        .matching-points li::before {
+            content: '✅ ';
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Loading View -->
+        <div id="loading-view">
+            <p>AI가 41명의 데이터와 대조 중입니다...</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+
+        <!-- Result View -->
+        <div id="result-view">
+            <h2>🎉 찾았다! 당신의 운명의 룸메이트</h2>
+            <div class="profile-card">
+                <h3>김고려 (경영학과 23학번)</h3>
+                <p>당신과 가장 잘 맞는 성향을 가진 룸메이트입니다.</p>
+                <ul class="matching-points">
+                    <li>수면 패턴 99% 일치</li>
+                    <li>흡연 성향 일치</li>
+                    <li>청결도 기준 유사</li>
+                </ul>
+            </div>
+            <button id="request-matching-btn" class="btn btn-primary">매칭 신청하기</button>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const loadingView = document.getElementById('loading-view');
+        const resultView = document.getElementById('result-view');
+        const progressBar = document.getElementById('progress-bar');
+        const requestMatchingBtn = document.getElementById('request-matching-btn');
+
+        // --- Loading Animation Logic ---
+        function startLoadingAnimation() {
+            loadingView.style.display = 'block';
+            resultView.style.display = 'none';
+            progressBar.style.width = '0%';
+            
+            setTimeout(() => {
+                progressBar.style.width = '100%';
+            }, 100);
+
+            setTimeout(() => {
+                loadingView.style.display = 'none';
+                resultView.style.display = 'block';
+                resultView.style.animation = 'fadeIn 0.5s';
+            }, 3500);
+        }
+
+        requestMatchingBtn.addEventListener('click', () => {
+            alert('매칭 신청 기능은 준비 중입니다. Beta 테스트에 참여해주셔서 감사합니다!');
+        });
+
+        // --- Start Animation on Page Load ---
+        startLoadingAnimation();
+    });
+</script>
+
+</body>
+</html>

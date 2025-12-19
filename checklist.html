@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>룸메이트 성향 등록 - RoomMate Fit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Global styles copied from index.html */
+        :root {
+            --primary-color: #860038;
+            --secondary-color: #333333;
+            --text-light: #ffffff;
+            --text-dark: #000000;
+            --background-light: #f4f4f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--background-light);
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            transition: background-color 0.3s;
+        }
+        .btn-primary:hover {
+            background-color: #6d002c;
+        }
+        /* Form styles copied from index.html */
+        .form-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+        .form-group { margin-bottom: 25px; }
+        label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        .radio-group label {
+            font-weight: 400;
+            display: inline-block;
+            margin-right: 15px;
+        }
+        input[type="radio"] {
+            margin-right: 5px;
+            accent-color: var(--primary-color);
+        }
+        select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 기본 정보 -->
+        <div class="form-card">
+            <h2>기본 정보</h2>
+            <div class="form-group">
+                <label>성별</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" checked> 남</label>
+                    <label><input type="radio" name="gender" value="female"> 여</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="birth-year">생년</label>
+                <select id="birth-year" name="birth-year">
+                    <option value="03">03</option>
+                    <option value="02">02</option>
+                    <option value="01">01</option>
+                    <option value="00" selected>00</option>
+                    <option value="99">99</option>
+                    <option value="98">98</option>
+                    <option value="97">97</option>
+                    <option value="96">96</option>
+                    <option value="95">95</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="student-id">학번</label>
+                <select id="student-id" name="student-id">
+                    <option value="24">24</option>
+                    <option value="23" selected>23</option>
+                    <option value="22">22</option>
+                    <option value="21">21</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="college">단과대학</label>
+                <select id="college" name="college">
+                    <option value="humanities">인문</option>
+                    <option value="social-sciences">사회</option>
+                    <option value="natural-sciences">과학</option>
+                    <option value="engineering" selected>공학</option>
+                    <option value="arts-physical">예체능</option>
+                    <option value="other">기타</option>
+                </select>
+            </div>
+        </div>
+        <!-- 생활 습관 -->
+        <div class="form-card">
+            <h2>생활 습관</h2>
+                <div class="form-group">
+                    <label>샤워 시간대</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="shower-time" value="morning"> 아침</label>
+                        <label><input type="radio" name="shower-time" value="evening" checked> 저녁</label>
+                        <label><input type="radio" name="shower-time" value="dawn"> 새벽</label>
+                        <label><input type="radio" name="shower-time" value="random"> 랜덤</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>샤워 소요시간</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="shower-duration" value="5"> 5분</label>
+                        <label><input type="radio" name="shower-duration" value="10" checked> 10분</label>
+                        <label><input type="radio" name="shower-duration" value="15"> 15분</label>
+                        <label><input type="radio" name="shower-duration" value="30+"> 30분 이상</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>청소 스타일</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="cleaning" value="daily"> 매일</label>
+                        <label><input type="radio" name="cleaning" value="weekly" checked> 주 1회</label>
+                        <label><input type="radio" name="cleaning" value="dirty"> 더러워지면</label>
+                        <label><input type="radio" name="cleaning" value="never"> 안 함</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>잠버릇</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="sleep-habit" value="none" checked> 없음</label>
+                        <label><input type="radio" name="sleep-habit" value="snore"> 코골이</label>
+                        <label><input type="radio" name="sleep-habit" value="grind"> 이갈이</label>
+                        <label><input type="radio" name="sleep-habit" value="toss"> 뒤척임</label>
+                        <label><input type="radio" name="sleep-habit" value="talk"> 말함</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>흡연 여부</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="smoking" value="no" checked> 비흡연</label>
+                        <label><input type="radio" name="smoking" value="yes"> 흡연</label>
+                        <label><input type="radio" name="smoking" value="ok"> 간접흡연 OK</label>
+                        <label><input type="radio" name="smoking" value="never"> 절대 NO</label>
+                    </div>
+                </div>
+                 <div class="form-group">
+                    <label>소리 민감도</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="sensitivity" value="low"> 둔감</label>
+                        <label><input type="radio" name="sensitivity" value="normal" checked> 보통</label>
+                        <label><input type="radio" name="sensitivity" value="high"> 예민</label>
+                        <label><input type="radio" name="sensitivity" value="super-high"> 극예민</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>알람 스타일</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="alarm" value="vibe"> 진동</label>
+                        <label><input type="radio" name="alarm" value="sound" checked> 소리</label>
+                        <label><input type="radio" name="alarm" value="multiple"> 여러 개</label>
+                        <label><input type="radio" name="alarm" value="none"> 안 씀</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>향수 사용</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="perfume" value="none" checked> 안 씀</label>
+                        <label><input type="radio" name="perfume" value="light"> 은은한 향</label>
+                        <label><input type="radio" name="perfume" value="strong"> 강한 향</label>
+                        <label><input type="radio" name="perfume" value="hate"> 민감해서 싫음</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>향 민감도(알레르기 등)</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="allergy" value="none" checked> 없음</label>
+                        <label><input type="radio" name="allergy" value="slight"> 약간</label>
+                        <label><input type="radio" name="allergy" value="severe"> 심함</label>
+                        <label><input type="radio" name="allergy" value="unknown"> 모름</label>
+                    </div>
+                </div>
+        </div>
+        <!-- 학습 및 준비 -->
+        <div class="form-card">
+            <h2>학습 및 준비</h2>
+            <div class="form-group">
+                <label>공부 스타일</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="study-style" value="quiet" checked> 조용히</label>
+                    <label><input type="radio" name="study-style" value="music"> 음악 틀고</label>
+                    <label><input type="radio" name="study-style" value="talking"> 말하면서</label>
+                    <label><input type="radio" name="study-style" value="all-night"> 밤샘</label>
+                    <label><input type="radio" name="study-style" value="none"> 안 함</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>준비 스타일 (외출)</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="prep-style" value="fast"> 빠름</label>
+                    <label><input type="radio" name="prep-style" value="normal" checked> 보통</label>
+                    <label><input type="radio" name="prep-style" value="slow"> 느림</label>
+                    <label><input type="radio" name="prep-style" value="mirror"> 거울 오래 봄</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>룸메와의 관계 희망</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="relationship" value="friend"> 친구</label>
+                    <label><input type="radio" name="relationship" value="colleague" checked> 동료</label>
+                    <label><input type="radio" name="relationship" value="stranger"> 남남</label>
+                    <label><input type="radio" name="relationship" value="family"> 가족처럼</label>
+                    <label><input type="radio" name="relationship" value="any"> 상관없음</label>
+                </div>
+            </div>
+        </div>
+        <!-- 식습관 -->
+        <div class="form-card">
+            <h2>식습관</h2>
+            <div class="form-group">
+                <label>야식</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="late-snack" value="often"> 자주 먹음</label>
+                    <label><input type="radio" name="late-snack" value="sometimes" checked> 가끔</label>
+                    <label><input type="radio" name="late-snack" value="never"> 안 먹음</label>
+                    <label><input type="radio" name="late-snack" value="together"> 같이 먹자</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>실내 취식</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="eat-in" value="ok" checked> OK</label>
+                    <label><input type="radio" name="eat-in" value="no"> NO</label>
+                    <label><input type="radio" name="eat-in" value="no-smell"> 냄새나는 건 NO</label>
+                    <label><input type="radio" name="eat-in" value="delivery"> 배달만 OK</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>벌레 민감도</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="bugs" value="low"> 둔감</label>
+                    <label><input type="radio" name="bugs" value="normal" checked> 보통</label>
+                    <label><input type="radio" name="bugs" value="high"> 예민</label>
+                    <label><input type="radio" name="bugs" value="hate"> 극혐</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>본가 가는 주기</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="go-home" value="weekly"> 매주</label>
+                    <label><input type="radio" name="go-home" value="monthly" checked> 월 1회</label>
+                    <label><input type="radio" name="go-home" value="vacation"> 방학만</label>
+                    <label><input type="radio" name="go-home" value="never"> 안 감</label>
+                </div>
+            </div>
+        </div>
+        <!-- 여가 및 취미 -->
+        <div class="form-card">
+            <h2>여가 및 취미</h2>
+             <div class="form-group">
+                <label>운동</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="exercise" value="often"> 자주</label>
+                    <label><input type="radio" name="exercise" value="sometimes" checked> 가끔</label>
+                    <label><input type="radio" name="exercise" value="never"> 안 함</label>
+                    <label><input type="radio" name="exercise" value="dawn"> 새벽에 함</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>컴퓨터 게임</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="game" value="often"> 자주</label>
+                    <label><input type="radio" name="game" value="sometimes" checked> 가끔</label>
+                    <label><input type="radio" name="game" value="never"> 안 함</label>
+                    <label><input type="radio" name="game" value="dawn"> 새벽에 함</label>
+                </div>
+            </div>
+        </div>
+        <!-- 추가 문항 -->
+        <div class="form-card">
+            <h2>추가 문항</h2>
+            <div class="form-group">
+                <label for="dealbreaker">룸메이트, 이것만은 안된다!</label>
+                <textarea id="dealbreaker" name="dealbreaker" rows="4" placeholder="예) 방에서 담배피는 것, 새벽에 통화하는 것"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="most-important">룸메이트와 딱 하나만 맞출 수 있다면?</label>
+                <textarea id="most-important" name="most-important" rows="4" placeholder="예) 무조건 비흡연자, 잠버릇 없는 사람"></textarea>
+            </div>
+        </div>
+        
+        <a href="./result.html" class="btn btn-primary">매칭 결과 분석하기</a>
+    </div>
+</body>
+</html>

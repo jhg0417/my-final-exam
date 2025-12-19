@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomMate Fit (SleepMate) - 고려대학교 룸메이트 매칭</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 1. Design System & Global Styles */
+        :root {
+            --primary-color: #860038; /* 고려대 크림슨 */
+            --secondary-color: #333333; /* 다크 그레이 */
+            --text-light: #ffffff;
+            --text-dark: #000000;
+            --background-light: #f4f4f4;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--background-light);
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: 10px;
+        }
+        .btn-secondary {
+            background-color: #e0e0e0;
+            color: var(--secondary-color);
+            transition: background-color 0.3s;
+        }
+                .btn-secondary:hover {
+                    background-color: #c7c7c7;
+                }
+        
+                /* New button layout in mini-test-section */
+                .mini-test-buttons {
+                    display: flex;
+                    justify-content: center;
+                    gap: 10px; /* Space between buttons */
+                    margin-top: 15px;
+                    flex-wrap: wrap; /* Allow wrapping on small screens */
+                }
+                .mini-test-buttons .mini-test-btn {
+                    flex: 1; /* Allow buttons to grow and shrink */
+                    min-width: 120px; /* Minimum width for each button */
+                    font-size: 0.95rem; /* Slightly larger text for buttons */
+                    padding: 10px 15px;
+                }
+
+        
+                /* 2. Screen 1: Landing Page */
+        #landing-page {
+            color: var(--text-light);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 100vh;
+        }
+        #landing-page .hero-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('./KakaoTalk_20251211_163555104.jpg') center/cover no-repeat;
+            pointer-events: none;
+        }
+        #landing-page header {
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        #landing-page .logo { font-size: 1.5rem; font-weight: 900; }
+        #landing-page .beta-tag {
+            background-color: var(--primary-color);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        #landing-page .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        #landing-page h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        #landing-page .sub-copy {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        #landing-page .cta-buttons {
+            width: 100%;
+            max-width: 400px;
+            margin-top: 30px;
+        }
+        #landing-page .mini-test-section {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            width: 100%;
+            max-width: 400px;
+        }
+        #landing-page .mini-test-section h3 { margin-bottom: 15px; }
+        #landing-page .checkbox-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        #landing-page .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        #landing-page #mini-test-result { margin-bottom: 15px; font-weight: 700; }
+        @media (min-width: 768px) {
+            #landing-page h1 { font-size: 3rem; }
+            #landing-page .sub-copy { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+    <main id="landing-page">
+        <div class="hero-background"></div>
+        
+        <header>
+            <div class="logo">RoomMate Fit</div>
+            <div class="beta-tag">Beta</div>
+        </header>
+        
+        <div class="main-content">
+            <h1>잠귀 밝은 너, 알람 못 듣는 나...<br>우리가 같이 살아도 될까?</h1>
+            <p class="sub-copy">빅데이터로 분석하는 고려대학교 기숙사 룸메이트 매칭</p>
+            
+            <div class="mini-test-section">
+                <h3>나는... (자가진단)</h3>
+                <div class="checkbox-group" style="flex-direction: column; align-items: flex-start; gap: 10px; text-align: left;">
+                    <label><input type="checkbox" name="mini-test" value="light-sleeper"> 잘 때 작은 소리(알람)에도 깬다.</label>
+                    <label><input type="checkbox" name="mini-test" value="smell-sensitive"> 방에서 냄새나는 게 너무 싫다.</label>
+                    <label><input type="checkbox" name="mini-test" value="cold-sensitive"> 추위/더위를 많이 타서 온도가 중요하다.</label>
+                </div>
+                <div class="mini-test-buttons">
+                    <button id="run-mini-test-btn" class="btn btn-secondary mini-test-btn" style="background-color: white; color: var(--primary-color); border: 1px solid var(--primary-color);">[진단 결과 보기]</button>
+                    <a href="./checklist.html" class="btn btn-secondary mini-test-btn" style="background-color: white; color: var(--primary-color); border: 1px solid var(--primary-color);">매칭 시작</a>
+                </div>
+                <p id="mini-test-result" style="margin-top: 15px; font-weight: 700; min-height: 20px;"></p>
+            </div>
+
+             <div class="cta-buttons">
+                <button id="open-survey-btn" class="btn btn-secondary">연구용 설문조사 참여하기</button>
+            </div>
+        </div>
+        <footer></footer>
+    </main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const googleFormUrl = 'https://docs.google.com/forms/d/1eyKzNDUI-RFgaMcYCYpxZGzlrW7_nz60Ddahk6gfwV4/edit';
+
+        // --- Landing Page Logic ---
+        const openSurveyBtn = document.getElementById('open-survey-btn');
+        const runMiniTestBtn = document.getElementById('run-mini-test-btn');
+        const miniTestResult = document.getElementById('mini-test-result');
+
+        // Survey button functionality
+        const openSurvey = () => {
+            window.open(googleFormUrl, '_blank');
+        };
+        if(openSurveyBtn) {
+            openSurveyBtn.addEventListener('click', openSurvey);
+        }
+        
+        // Mini-test functionality
+        if(runMiniTestBtn) {
+            runMiniTestBtn.addEventListener('click', () => {
+                const checkedCount = document.querySelectorAll('input[name="mini-test"]:checked').length;
+                if (checkedCount === 3) {
+                    miniTestResult.textContent = '🔥 당신은 지옥의 예민보스!';
+                } else if (checkedCount >= 1) {
+                    miniTestResult.textContent = '⚠️ 당신은 은근한 까탈쟁이!';
+                } else {
+                    miniTestResult.textContent = '🍀 당신은 평화주의자!';
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
